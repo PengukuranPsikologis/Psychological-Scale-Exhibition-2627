@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Voting | Psychological Scale Exhibition</title>
 
-  <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+  >
 
   <style>
     :root {
@@ -17,8 +19,13 @@
       --menu-top: 125px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -31,12 +38,23 @@
       background-color: #eef6fc;
     }
 
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    button:disabled { cursor: default; }
-    body.menu-open { overflow: hidden; }
+    button, input, select {
+      font: inherit;
+    }
 
-    /* Menu samping */
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    /* MENU SAMPING */
     .menu-button {
       position: fixed;
       top: 38px;
@@ -60,11 +78,18 @@
       transition: transform .25s, opacity .25s;
     }
 
-    .menu-open .menu-button span { background: white; }
+    .menu-open .menu-button span {
+      background: white;
+    }
+
     .menu-open .menu-button span:first-child {
       transform: translateY(17.5px) rotate(45deg);
     }
-    .menu-open .menu-button span:nth-child(2) { opacity: 0; }
+
+    .menu-open .menu-button span:nth-child(2) {
+      opacity: 0;
+    }
+
     .menu-open .menu-button span:last-child {
       transform: translateY(-17.5px) rotate(-45deg);
     }
@@ -80,7 +105,9 @@
       transition: opacity .2s;
     }
 
-    body.scrolled:not(.menu-open) .top-shade { opacity: .97; }
+    body.scrolled:not(.menu-open) .top-shade {
+      opacity: .97;
+    }
 
     .overlay {
       position: fixed;
@@ -100,7 +127,9 @@
       transition: transform .3s ease;
     }
 
-    .menu-open .side-menu { transform: translateX(0); }
+    .menu-open .side-menu {
+      transform: translateX(0);
+    }
 
     .side-menu::before {
       content: "";
@@ -138,10 +167,15 @@
       transition: padding-left .2s;
     }
 
-    .side-menu a:hover { padding-left: 8px; }
-    .side-menu a[aria-current] { color: #c8e5ff; }
+    .side-menu a:hover {
+      padding-left: 8px;
+    }
 
-    /* Judul dan panel sebelum voting */
+    .side-menu a[aria-current] {
+      color: #c8e5ff;
+    }
+
+    /* JUDUL DAN PANEL INFORMASI */
     main {
       width: 100%;
       min-height: 100vh;
@@ -159,7 +193,7 @@
 
     .information {
       display: grid;
-      grid-template-columns: minmax(0,.96fr) minmax(0,1fr);
+      grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
       gap: 2.9vw;
       margin: 0 .8vw 30px;
     }
@@ -204,28 +238,42 @@
       border: 2px solid transparent;
       border-radius: 50px;
       color: #111;
-      background: var(--input);
+      background-color: var(--input);
       font-size: clamp(16px, 1.72vw, 32px);
       letter-spacing: .08em;
       text-align: center;
       scroll-margin-top: 140px;
     }
 
-    .field::placeholder { color: #111; opacity: 1; }
+    .field::placeholder {
+      color: #111;
+      opacity: 1;
+    }
 
     .field:focus {
       outline: none;
       border-color: var(--blue);
-      background: #d8eaf9;
+      background-color: #d8eaf9;
       box-shadow: 0 8px 22px rgba(7,84,135,.14);
     }
 
+    .field:disabled {
+      opacity: .65;
+      cursor: default;
+    }
+
+    /* DUA DROPDOWN WAJIB */
     .questions {
       grid-column: 1 / -1;
       display: grid;
-      gap: .65rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: .85rem;
       padding: clamp(16px, 1.3vw, 26px) clamp(20px, 4vw, 80px);
       text-align: center;
+    }
+
+    .questions > div {
+      min-width: 0;
     }
 
     .questions label {
@@ -236,10 +284,31 @@
       line-height: 1.35;
     }
 
-    /* Poster dan nomor peringkat */
+    .scale-select {
+      display: block;
+      max-width: 100%;
+      padding-inline: 20px 36px;
+      cursor: pointer;
+      font-size: clamp(16px, 1.5vw, 28px);
+      letter-spacing: .02em;
+      text-align-last: center;
+      text-overflow: ellipsis;
+    }
+
+    .scale-select optgroup,
+    .scale-select option {
+      background-color: white;
+      color: #111;
+      font-family: "Poppins", Arial, sans-serif;
+      font-size: 16px;
+      text-align: left;
+      letter-spacing: normal;
+    }
+
+    /* GRID POSTER */
     .poster-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0,1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 55px 3.4vw;
       align-items: start;
       max-width: 1800px;
@@ -262,7 +331,9 @@
       transition: transform .25s;
     }
 
-    .poster-select:hover:not(:disabled) { transform: translateY(-6px); }
+    .poster-select:hover:not(:disabled) {
+      transform: translateY(-6px);
+    }
 
     .poster-select img {
       display: block;
@@ -291,7 +362,9 @@
       font: 800 21px "League Spartan", sans-serif;
     }
 
-    .rank:empty { display: none; }
+    .rank:empty {
+      display: none;
+    }
 
     figcaption {
       margin-top: 20px;
@@ -302,7 +375,11 @@
       overflow-wrap: anywhere;
     }
 
-    .actions { margin-top: 35px; text-align: center; }
+    /* STATUS DAN TOMBOL */
+    .actions {
+      margin-top: 35px;
+      text-align: center;
+    }
 
     #votingStatus, #message {
       min-height: 25px;
@@ -310,9 +387,17 @@
       font-weight: 600;
     }
 
-    #message { color: var(--deep-blue); }
-    #message.error { color: #a52018; }
-    #message.success { color: #167447; }
+    #message {
+      color: var(--deep-blue);
+    }
+
+    #message.error {
+      color: #a52018;
+    }
+
+    #message.success {
+      color: #167447;
+    }
 
     .action {
       display: inline-block;
@@ -328,28 +413,41 @@
       text-decoration: none;
     }
 
-    .action:disabled { opacity: .45; }
-    .back { margin-top: 30px; color: var(--deep-blue); background: transparent; }
-    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .action:disabled {
+      opacity: .45;
+    }
 
+    .back {
+      margin-top: 30px;
+      color: var(--deep-blue);
+      background: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    /* TABLET DAN HP */
     @media (max-width: 1100px) {
       main { padding: 65px 4vw 70px; }
       .information { gap: 24px; margin-inline: 0; }
       .instructions ol { font-size: 16px; line-height: 1.5; }
       .field { min-height: 52px; font-size: 17px; letter-spacing: .03em; }
-      .poster-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+      .poster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     @media (max-width: 900px) {
-      .information { grid-template-columns: 1fr; gap: 20px; }
+      .information { grid-template-columns: minmax(0, 1fr); gap: 20px; }
       .identity { gap: 18px; }
-      .poster-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 700px) {
       :root { --menu-top: 110px; }
       main { padding: 110px 25px 70px; }
       h1 { padding: 0; font-size: clamp(42px, 9vw, 62px); }
+
       .menu-button { top: 28px; left: 22px; width: 52px; height: 40px; }
       .menu-button span { height: 4px; }
       .menu-open .menu-button span:first-child {
@@ -358,13 +456,20 @@
       .menu-open .menu-button span:last-child {
         transform: translateY(-14px) rotate(-45deg);
       }
+
       .top-shade { height: 85px; }
       .side-menu { width: min(310px, 82vw); }
       .side-menu a { font-size: 17px; }
       .instructions, .identity { padding: 25px; }
       .instructions ol { font-size: 15px; line-height: 1.6; }
       .field { min-height: 50px; font-size: 16px; letter-spacing: .02em; }
-      .poster-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px 8%; }
+      .scale-select {
+        padding-inline: 12px 28px;
+        letter-spacing: normal;
+        text-align: left;
+        text-align-last: left;
+      }
+      .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 8%; }
       .rank { width: 35px; height: 35px; font-size: 17px; }
       figcaption { font-size: 12px; letter-spacing: 1px; }
       .action { min-width: min(240px, 100%); font-size: 16px; }
@@ -374,7 +479,7 @@
       main { padding-inline: 18px; }
       .instructions, .identity { padding: 22px 20px; }
       .instructions ol { font-size: 14px; }
-      .field { padding-inline: 10px; letter-spacing: 0; }
+      input.field { padding-inline: 10px; letter-spacing: 0; }
       .field::placeholder { font-size: 13px; }
       .poster-grid { grid-template-columns: 1fr; gap: 50px; }
       figcaption { font-size: 14px; }
@@ -398,9 +503,17 @@
   <div class="top-shade" aria-hidden="true"></div>
   <div class="overlay" id="overlay" hidden></div>
 
-  <button class="menu-button" id="menuButton" type="button"
-          aria-label="Buka menu" aria-expanded="false" aria-controls="sideMenu">
-    <span></span><span></span><span></span>
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Buka menu"
+    aria-expanded="false"
+    aria-controls="sideMenu"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
   </button>
 
   <aside class="side-menu" id="sideMenu" aria-hidden="true" inert>
@@ -415,9 +528,13 @@
       <div class="group">TEMA</div>
       <a href="relationship.html">Relationship</a>
       <a href="selfesteem.html">Self-Esteem and Self-Concept</a>
-      <a href="body-perception-and-lifstyle-behaviours.html">Body Perception and Lifestyle Behaviors</a>
+      <a href="body-perception-and-lifstyle-behaviours.html">
+        Body Perception and Lifestyle Behaviors
+      </a>
       <a href="digital-behaviour.html">Digital Behavior</a>
-      <a href="academic-cognitive-and-career-processes.html">Academic, Cognitive and Career Processes</a>
+      <a href="academic-cognitive-and-career-processes.html">
+        Academic, Cognitive and Career Processes
+      </a>
       <a href="psychological-wellbeing.html">Psychological Well-Being</a>
 
       <div class="group">PARTICIPATE</div>
@@ -432,48 +549,100 @@
       <section class="information" aria-label="Instruksi dan data pemilih">
         <div class="panel instructions">
           <h2>Instruksi Singkat</h2>
+
           <ol>
-            <li>Silakan isi identitas Anda dan jawab pertanyaan di bawah ini sebelum melakukan voting.</li>
-            <li>Voting dilakukan hanya berdasarkan <strong>desain visual poster.</strong></li>
-            <li>Pilih 3 poster dengan desain yang menurut Anda paling menarik.</li>
-            <li>Urutan pemilihan menunjukkan peringkat poster pilihan Anda (1, 2, dan 3), dengan peringkat 1 sebagai pilihan terbaik.</li>
-            <li>Voting hanya dapat dilakukan satu kali per browser.</li>
+            <li>
+              Silakan isi identitas Anda dan pilih satu alat ukur untuk
+              masing-masing pertanyaan sebelum melakukan voting.
+            </li>
+            <li>
+              Voting dilakukan hanya berdasarkan
+              <strong>desain visual poster.</strong>
+            </li>
+            <li>
+              Pilih 3 poster dengan desain yang menurut Anda paling menarik.
+            </li>
+            <li>
+              Urutan pemilihan menunjukkan peringkat poster pilihan Anda
+              (1, 2, dan 3), dengan peringkat 1 sebagai pilihan terbaik.
+            </li>
+            <li>
+              Voting hanya dapat dilakukan satu kali per browser.
+            </li>
           </ol>
         </div>
 
         <div class="panel identity">
-          <input class="field" name="name" type="text" maxlength="100"
-                 autocomplete="name" aria-label="Nama pemilih"
-                 placeholder="Tuliskan nama Anda" required>
+          <input
+            class="field"
+            name="name"
+            type="text"
+            maxlength="100"
+            autocomplete="name"
+            aria-label="Nama pemilih"
+            placeholder="Tuliskan nama Anda"
+            required
+          >
 
-          <input class="field" name="nrp" type="text" maxlength="50"
-                 aria-label="NRP atau NIK pemilih"
-                 placeholder="Tuliskan NRP/NIK Anda" required>
+          <input
+            class="field"
+            name="nrp"
+            type="text"
+            maxlength="50"
+            aria-label="NRP atau NIK pemilih"
+            placeholder="Tuliskan NRP/NIK Anda"
+            required
+          >
 
-          <input class="field" name="jurusan" type="text" maxlength="150"
-                 aria-label="Jurusan pemilih"
-                 placeholder="Tuliskan jurusan Anda" required>
+          <input
+            class="field"
+            name="jurusan"
+            type="text"
+            maxlength="150"
+            aria-label="Jurusan pemilih"
+            placeholder="Tuliskan jurusan Anda"
+            required
+          >
 
-          <input class="field" name="kampus" type="text" maxlength="150"
-                 autocomplete="organization" aria-label="Kampus atau instansi pemilih"
-                 placeholder="Tuliskan kampus/instansi Anda" required>
+          <input
+            class="field"
+            name="kampus"
+            type="text"
+            maxlength="150"
+            autocomplete="organization"
+            aria-label="Kampus atau instansi pemilih"
+            placeholder="Tuliskan kampus/instansi Anda"
+            required
+          >
         </div>
 
         <div class="panel questions">
           <div>
             <label for="alatUkurDiri">
-              Jika Anda ingin memahami diri sendiri, variabel/alat ukur mana yang ingin Anda coba?
+              Jika Anda ingin memahami diri sendiri, alat ukur mana yang ingin Anda coba?
             </label>
-            <input class="field" id="alatUkurDiri" name="alatUkurDiri"
-                   type="text" placeholder="Tuliskan jawaban Anda" required>
+            <select
+              class="field scale-select"
+              id="alatUkurDiri"
+              name="alatUkurDiri"
+              required
+            >
+              <option value="" selected disabled>Pilih alat ukur yang ingin Anda coba</option>
+            </select>
           </div>
 
           <div>
             <label for="alatUkurOrangLain">
-              Jika Anda ingin meneliti atau memahami orang lain, variabel/alat ukur mana yang ingin Anda gunakan?
+              Jika Anda ingin meneliti atau memahami orang lain, alat ukur mana yang ingin Anda gunakan?
             </label>
-            <input class="field" id="alatUkurOrangLain" name="alatUkurOrangLain"
-                   type="text" placeholder="Tuliskan jawaban Anda" required>
+            <select
+              class="field scale-select"
+              id="alatUkurOrangLain"
+              name="alatUkurOrangLain"
+              required
+            >
+              <option value="" selected disabled>Pilih alat ukur yang ingin Anda gunakan</option>
+            </select>
           </div>
         </div>
       </section>
@@ -492,60 +661,103 @@
   <script>
     "use strict";
 
-    // Gunakan URL /exec deployment Web App milikmu.
+    /* PENGATURAN VOTING */
     const GOOGLE_SCRIPT_URL =
       "https://script.google.com/a/macros/student.ubaya.ac.id/s/AKfycbxIEltL6DfkOV2ryc4gNzRkCXf9lSmeIsfP4CrPWEbCL-7ORWS2gPRSRqHkIV8dRJ3X/exec";
 
-    // Mengikuti pengaturan pada file yang kamu kirim.
+    // true  = voting dapat diuji berulang kali
+    // false = voting resmi, satu kali per browser
     const TESTING_MODE = true;
+
+    // Berlaku saat TESTING_MODE = true.
+    // true  = suara tes dikirim ke Google Sheets
+    // false = hanya simulasi di halaman
     const SEND_TEST_VOTES_TO_SHEETS = true;
 
     const VOTING_STORAGE_KEY = "pse_voting_submitted_v1";
     const REQUEST_STORAGE_KEY = VOTING_STORAGE_KEY + "_request";
 
-    // Urutan daftar ini adalah nomor poster 1–37 di Google Sheets.
-    const posters = [
-      ["Poster_A_1_Need For Relationship.jpeg", "Need for Relationship Quality and Quantity Scale"],
-      ["Poster_A_4_IDI-6.jpeg", "Interpersonal Dependency Inventory (IDI)"],
-      ["Poster_A_5_RLS.jpeg", "Romantic Loneliness Scale"],
-      ["Poster_C_1_GBS.jpg", "General Belongingness Scale (GBS)"],
-      ["Poster_WA_4_SERR.jpg", "Self-Efficacy in Romantic Relationships Scale (SERR)"],
-      ["Poster_C_6_QTLG.jpg", "Questionnaire on Teamwork Learning Goals (QTLG)"],
-      ["Poster_C_7_SEES.jpg", "self-effacing empathy scale (SEES)"],
-      ["Poster_A_10_SSES-6.png", "Six-Item State Self-Esteem Scale (SSES-6)"],
-      ["Poster_B_10_EMES-16.jpg", "Multidimensional Scale of Self-Esteem-16 (EMES-16)"],
-      ["Poster_WA_1_RSES.jpg", "Relational Self-Esteem Scale (REES)"],
-      ["Poster_WA_2_PSES.png", "Personal Self-Esteem Scale (PEES)"],
-      ["Poster_WA_3_DCS.jpeg", "Defensive Confidence Scale (DCS)"],
-      ["Poster_C_4_SCTS.jpg", "Self-Consciousness Type Scale (SCTS)"],
-      ["Poster_C_11_NGSE.jpg", "New General Self-Efficacy Scale (NGSE)"],
-      ["Poster_A_3_BISCS.png", "Body Image Self-Compassion Scale"],
-      ["Poster_A_6_PAPS.jpeg", "Physical Appearance Perfectionism Scale (PAPS)"],
-      ["Poster_C_10_BAS2.jpg", "Body Appreciation Scale-2 (BAS-2)"],
-      ["Poster_C_8_BSCS-9.jpg", "Brief Self-Control Scale-9 (BSCS-9)"],
-      ["Poster_A_9_BPS.png", "Bedtime procastination Scale (BPS)"],
-      ["Poster_C_3_MENFS.jpg", "Motivation to Eat New Foods Scale (MENF)"],
-      ["Poster_B_4_PFIS.jpg", "Psychological Food Involvement Scale (PFIS)"],
-      ["Poster_A_11_GPS.jpeg", "General Procrastination Scale (GPS)"],
-      ["Poster_A_2_SMAS.jpg", "Social Media Addiction Scale"],
-      ["Poster_A_8_SMRS.jpg", "Social Media Rumination Scale"],
-      ["Poster_C_2_bIAQ.png", "Brief Internet Addiction Questionnaire (bIAQ)"],
-      ["Poster_B_11_ISAN.jpeg", "Indian Scale for Assessment of Nomophobia"],
-      ["Poster_C_9_ISS.jpeg", "Internet Self-Efficacy Scale (ISS)"],
-      ["Poster_B_3_ACI.JPG", "Academic Communication Inventory"],
-      ["Poster_B_9_AISM.jpg", "Academic Impostor Syndrome Measure (AISM)"],
-      ["Poster_B_8_CDMA.png", "Career Decision-Making Ambiguity Scale"],
-      ["Poster_B_1_APS.jpeg", "Attention Problems Scale"],
-      ["Poster_A_7_UCCS.jpeg", "Use of Creative Cognition Scale (UCCS)"],
-      ["Poster_B_2_PPM.jpeg", "Prioritizing Positivity Measure"],
-      ["Poster_B_5_TEHS.png", "Trait Emotion Hope Scale (TEHS)"],
-      ["Poster_B_6_VQ.png", "Valuing Questionnaire"],
-      ["Poster_B_7_BPMS.jpeg", "Belief in the Powers of Mindfulness Scale"],
-      ["Poster_C_5_SBS.jpg", "Social Burnout Scale (SBS)"]
+    /*
+      Daftar ini digunakan oleh kedua dropdown dan grid poster.
+
+      Nomor dropdown dimulai dari 1 di setiap tema.
+      Nomor poster untuk pilihan1, pilihan2, dan pilihan3 tetap 1–37.
+      Setiap baris berisi [nama file gambar, nama alat ukur].
+    */
+    const themes = [
+      {
+        name: "Relationship",
+        posters: [
+          ["Poster_A_1_Need For Relationship.jpeg", "Need for Relationship Quality and Quantity Scale"],
+          ["Poster_A_4_IDI-6.jpeg", "Interpersonal Dependency Inventory (IDI)"],
+          ["Poster_A_5_RLS.jpeg", "Romantic Loneliness Scale"],
+          ["Poster_C_1_GBS.jpg", "General Belongingness Scale (GBS)"],
+          ["Poster_WA_4_SERR.jpg", "Self-Efficacy in Romantic Relationships Scale (SERR)"],
+          ["Poster_C_6_QTLG.jpg", "Questionnaire on Teamwork Learning Goals (QTLG)"],
+          ["Poster_C_7_SEES.jpg", "Self-Effacing Empathy Scale (SEES)"]
+        ]
+      },
+      {
+        name: "Self-Esteem/Concept",
+        posters: [
+          ["Poster_A_10_SSES-6.png", "Six-Item State Self-Esteem Scale (SSES-6)"],
+          ["Poster_B_10_EMES-16.jpg", "Multidimensional Scale of Self-Esteem-16 (EMES-16)"],
+          ["Poster_WA_1_RSES.jpg", "Relational Self-Esteem Scale (REES)"],
+          ["Poster_WA_2_PSES.png", "Personal Self-Esteem Scale (PEES)"],
+          ["Poster_WA_3_DCS.jpeg", "Defensive Confidence Scale (DCS)"],
+          ["Poster_C_4_SCTS.jpg", "Self-Consciousness Type Scale (SCTS)"],
+          ["Poster_C_11_NGSE.jpg", "New General Self-Efficacy Scale (NGSE)"]
+        ]
+      },
+      {
+        name: "Body Perception/Lifestyle Behaviors",
+        posters: [
+          ["Poster_A_3_BISCS.png", "Body Image Self-Compassion Scale"],
+          ["Poster_A_6_PAPS.jpeg", "Physical Appearance Perfectionism Scale (PAPS)"],
+          ["Poster_C_10_BAS2.jpg", "Body Appreciation Scale-2 (BAS-2)"],
+          ["Poster_C_8_BSCS-9.jpg", "Brief Self-Control Scale-9 (BSCS-9)"],
+          ["Poster_A_9_BPS.png", "Bedtime procastination Scale (BPS)"],
+          ["Poster_C_3_MENFS.jpg", "Motivation to Eat New Foods Scale (MENF)"],
+          ["Poster_B_4_PFIS.jpg", "Psychological Food Involvement Scale (PFIS)"],
+          ["Poster_A_11_GPS.jpeg", "General Procrastination Scale (GPS)"]
+        ]
+      },
+      {
+        name: "Digital Behavior",
+        posters: [
+          ["Poster_A_2_SMAS.jpg", "Social Media Addiction Scale"],
+          ["Poster_A_8_SMRS.jpg", "Social Media Rumination Scale"],
+          ["Poster_C_2_bIAQ.png", "Brief Internet Addiction Questionnaire (bIAQ)"],
+          ["Poster_B_11_ISAN.jpeg", "Indian Scale for Assessment of Nomophobia"],
+          ["Poster_C_9_ISS.jpeg", "Internet Self-Efficacy Scale (ISS)"]
+        ]
+      },
+      {
+        name: "Academic, Cognitive and Career Processes",
+        posters: [
+          ["Poster_B_3_ACI.JPG", "Academic Communication Inventory"],
+          ["Poster_B_9_AISM.jpg", "Academic Impostor Syndrome Measure (AISM)"],
+          ["Poster_B_8_CDMA.png", "Career Decision-Making Ambiguity Scale"],
+          ["Poster_B_1_APS.jpeg", "Attention Problems Scale"],
+          ["Poster_A_7_UCCS.jpeg", "Use of Creative Cognition Scale (UCCS)"]
+        ]
+      },
+      {
+        name: "Psychological Well-Being",
+        posters: [
+          ["Poster_B_2_PPM.jpeg", "Prioritizing Positivity Measure"],
+          ["Poster_B_5_TEHS.png", "Trait Emotion Hope Scale (TEHS)"],
+          ["Poster_B_6_VQ.png", "Valuing Questionnaire"],
+          ["Poster_B_7_BPMS.jpeg", "Belief in the Powers of Mindfulness Scale"],
+          ["Poster_C_5_SBS.jpg", "Social Burnout Scale (SBS)"]
+        ]
+      }
     ];
 
+    /* ELEMEN HALAMAN */
     const form = document.getElementById("voteForm");
     const fields = Array.from(form.querySelectorAll(".field"));
+    const scaleSelects = Array.from(form.querySelectorAll(".scale-select"));
     const posterGrid = document.getElementById("posterGrid");
     const submitButton = document.getElementById("submitButton");
     const votingStatus = document.getElementById("votingStatus");
@@ -561,32 +773,65 @@
     let storageOK = true;
     let testRequestId = "";
 
+    /* MENU */
     function setMenu(open) {
       document.body.classList.toggle("menu-open", open);
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
-      sideMenu.setAttribute("aria-hidden", String(!open));
+
       sideMenu.inert = !open;
+      sideMenu.setAttribute("aria-hidden", String(!open));
       main.inert = open;
       overlay.hidden = !open;
-      if (open) sideMenu.querySelector("a").focus();
-      else menuButton.focus();
+
+      if (open) {
+        sideMenu.querySelector("a").focus();
+      } else {
+        menuButton.focus();
+      }
     }
 
     menuButton.addEventListener("click", () => {
       setMenu(menuButton.getAttribute("aria-expanded") !== "true");
     });
+
     overlay.addEventListener("click", () => setMenu(false));
+
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !overlay.hidden) setMenu(false);
+      if (event.key === "Escape" && !overlay.hidden) {
+        setMenu(false);
+      }
     });
 
     function updateShade() {
       document.body.classList.toggle("scrolled", window.scrollY > 40);
     }
+
     window.addEventListener("scroll", updateShade, { passive: true });
     updateShade();
 
+    /* ISI KEDUA DROPDOWN */
+    function populateScaleDropdown(select) {
+      for (const theme of themes) {
+        const group = document.createElement("optgroup");
+        group.label = theme.name;
+
+        theme.posters.forEach((poster, index) => {
+          const title = poster[1];
+          const label = `${theme.name} ${index + 1} ${title}`;
+
+          // Contoh nilai yang masuk ke Sheets:
+          // Relationship 3 Romantic Loneliness Scale
+          group.appendChild(new Option(label, label));
+        });
+
+        select.appendChild(group);
+      }
+    }
+
+    scaleSelects.forEach(populateScaleDropdown);
+
+    /* STATUS DAN VALIDASI */
     function showMessage(text, kind = "") {
       message.textContent = text;
       message.className = kind;
@@ -594,10 +839,14 @@
 
     function readVotingStatus() {
       if (TESTING_MODE) return;
+
       try {
         hasVoted = hasVoted || localStorage.getItem(VOTING_STORAGE_KEY) === "true";
-        localStorage.setItem(VOTING_STORAGE_KEY + "_check", "1");
-        localStorage.removeItem(VOTING_STORAGE_KEY + "_check");
+
+        const checkKey = VOTING_STORAGE_KEY + "_check";
+        localStorage.setItem(checkKey, "1");
+        localStorage.removeItem(checkKey);
+        storageOK = true;
       } catch {
         storageOK = false;
       }
@@ -607,20 +856,56 @@
       return sending || (!TESTING_MODE && (hasVoted || !storageOK));
     }
 
+    function validateFields() {
+      for (const field of fields) {
+        let error = "";
+
+        if (!field.value.trim()) {
+          error = field.tagName === "SELECT"
+            ? "Silakan pilih satu alat ukur untuk pertanyaan ini."
+            : "Kolom ini wajib diisi.";
+        }
+
+        field.setCustomValidity(error);
+
+        if (!field.checkValidity()) {
+          field.focus();
+          field.reportValidity();
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    for (const field of fields) {
+      const eventName = field.tagName === "SELECT" ? "change" : "input";
+
+      field.addEventListener(eventName, () => {
+        field.setCustomValidity("");
+        showMessage("");
+      });
+    }
+
     function updateDisplay() {
       const locked = isLocked();
 
-      for (const input of fields) input.disabled = locked;
+      for (const field of fields) {
+        field.disabled = locked;
+      }
 
       for (const button of posterGrid.querySelectorAll("button")) {
-        const index = selected.indexOf(Number(button.dataset.id));
-        const label = index === -1 ? "" : String(index + 1);
+        const id = Number(button.dataset.id);
+        const index = selected.indexOf(id);
+        const rank = index === -1 ? "" : String(index + 1);
+
         button.disabled = locked;
         button.setAttribute("aria-pressed", String(index !== -1));
-        button.querySelector(".rank").textContent = label;
-        button.setAttribute("aria-label", label
-          ? `${button.dataset.title}, peringkat ${label}`
-          : button.dataset.title);
+        button.querySelector(".rank").textContent = rank;
+        button.setAttribute(
+          "aria-label",
+          rank ? `${button.dataset.title}, peringkat ${rank}` : button.dataset.title
+        );
       }
 
       if (!TESTING_MODE && hasVoted) {
@@ -635,37 +920,26 @@
       submitButton.textContent = sending ? "MENGIRIM..." : "KIRIM";
     }
 
-    function validateFields() {
-      for (const input of fields) {
-        input.setCustomValidity(input.value.trim() ? "" : "Kolom ini wajib diisi.");
-        if (!input.reportValidity()) {
-          input.focus();
-          return false;
-        }
-      }
-      return true;
-    }
-
-    for (const input of fields) {
-      input.addEventListener("input", () => {
-        input.setCustomValidity("");
-        showMessage("");
-      });
-    }
-
+    /* PILIH DAN BATALKAN POSTER */
     function selectPoster(id) {
       if (isLocked()) return;
 
       const index = selected.indexOf(id);
+
       if (index !== -1) {
         selected.splice(index, 1);
       } else {
         if (!validateFields()) return;
-        if (selected.length === 3) {
-          showMessage("Anda sudah memilih 3 poster. Batalkan satu pilihan untuk menggantinya.", "error");
+
+        if (selected.length >= 3) {
+          showMessage(
+            "Anda sudah memilih 3 poster. Batalkan satu pilihan untuk menggantinya.",
+            "error"
+          );
           message.scrollIntoView({ block: "center" });
           return;
         }
+
         selected.push(id);
       }
 
@@ -673,51 +947,62 @@
       updateDisplay();
     }
 
-    posters.forEach(([file, title], index) => {
-      const id = index + 1;
-      const item = document.createElement("figure");
-      item.className = "poster-item";
+    /* TAMPILKAN 37 POSTER */
+    function renderPosters() {
+      const posters = themes.flatMap(theme => theme.posters);
 
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "poster-select";
-      button.dataset.id = String(id);
-      button.dataset.title = title;
-      button.addEventListener("click", () => selectPoster(id));
+      posters.forEach(([file, title], index) => {
+        const id = index + 1;
 
-      const image = document.createElement("img");
-      image.src = "poster/" + file;
-      image.alt = title;
-      image.loading = id <= 5 ? "eager" : "lazy";
-      image.decoding = "async";
+        const item = document.createElement("figure");
+        item.className = "poster-item";
 
-      const rank = document.createElement("span");
-      rank.className = "rank";
-      rank.setAttribute("aria-hidden", "true");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "poster-select";
+        button.dataset.id = String(id);
+        button.dataset.title = title;
+        button.addEventListener("click", () => selectPoster(id));
 
-      const caption = document.createElement("figcaption");
-      caption.textContent = title;
+        const image = document.createElement("img");
+        image.src = "poster/" + file;
+        image.alt = title;
+        image.loading = id <= 5 ? "eager" : "lazy";
+        image.decoding = "async";
 
-      button.append(image, rank);
-      item.append(button, caption);
-      posterGrid.append(item);
-    });
+        const rank = document.createElement("span");
+        rank.className = "rank";
+        rank.setAttribute("aria-hidden", "true");
 
-    // ID yang sama dipakai lagi jika konfirmasi dari server terputus.
+        const caption = document.createElement("figcaption");
+        caption.textContent = title;
+
+        button.append(image, rank);
+        item.append(button, caption);
+        posterGrid.appendChild(item);
+      });
+    }
+
+    /* ID PENGIRIMAN UNTUK MENCEGAH BARIS GANDA SAAT MENCOBA ULANG */
     function getRequestId() {
       if (TESTING_MODE) {
-        if (!testRequestId) testRequestId = crypto.randomUUID();
+        if (!testRequestId) {
+          testRequestId = crypto.randomUUID();
+        }
         return testRequestId;
       }
 
       let id = localStorage.getItem(REQUEST_STORAGE_KEY);
+
       if (!id) {
         id = crypto.randomUUID();
         localStorage.setItem(REQUEST_STORAGE_KEY, id);
       }
+
       return id;
     }
 
+    /* KIRIM VOTING */
     form.addEventListener("submit", async event => {
       event.preventDefault();
       readVotingStatus();
@@ -726,17 +1011,32 @@
         updateDisplay();
         return;
       }
-      if (!validateFields() || selected.length !== 3) return;
 
-      if (TESTING_MODE && !SEND_TEST_VOTES_TO_SHEETS) {
-        showMessage(`Simulasi berhasil. Urutan poster: ${selected.join(", ")}.`, "success");
+      if (!validateFields()) return;
+
+      if (selected.length !== 3) {
+        showMessage("Silakan pilih tepat 3 poster.", "error");
         return;
       }
 
-      // Ambil nilai sebelum kolom dinonaktifkan.
+      if (TESTING_MODE && !SEND_TEST_VOTES_TO_SHEETS) {
+        showMessage(
+          `Simulasi berhasil. Urutan poster: ${selected.join(", ")}. Data tidak dikirim ke Sheets.`,
+          "success"
+        );
+        return;
+      }
+
+      // Ambil keempat identitas dan kedua jawaban dropdown sebelum form dikunci.
       const data = new URLSearchParams();
-      for (const input of fields) data.set(input.name, input.value.trim());
-      selected.forEach((id, index) => data.set("pilihan" + (index + 1), String(id)));
+
+      for (const field of fields) {
+        data.set(field.name, field.value.trim());
+      }
+
+      selected.forEach((id, index) => {
+        data.set("pilihan" + (index + 1), String(id));
+      });
 
       sending = true;
       updateDisplay();
@@ -755,7 +1055,10 @@
           signal: controller.signal
         });
 
-        if (!response.ok) throw new Error("Konfirmasi server belum diterima.");
+        if (!response.ok) {
+          throw new Error("Konfirmasi server belum diterima.");
+        }
+
         const result = await response.json();
 
         if (result.ok !== true) {
@@ -767,6 +1070,7 @@
           testRequestId = "";
         } else {
           hasVoted = true;
+
           try {
             localStorage.setItem(VOTING_STORAGE_KEY, "true");
           } catch {
@@ -793,13 +1097,19 @@
       }
     });
 
+    /* SINKRONKAN STATUS VOTING ANTAR TAB */
     window.addEventListener("storage", event => {
-      if (!TESTING_MODE && event.key === VOTING_STORAGE_KEY && event.newValue === "true") {
+      if (
+        !TESTING_MODE &&
+        event.key === VOTING_STORAGE_KEY &&
+        event.newValue === "true"
+      ) {
         hasVoted = true;
         updateDisplay();
       }
     });
 
+    renderPosters();
     readVotingStatus();
     updateDisplay();
   </script>
