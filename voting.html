@@ -463,12 +463,14 @@
       .instructions, .identity { padding: 25px; }
       .instructions ol { font-size: 15px; line-height: 1.6; }
       .field { min-height: 50px; font-size: 16px; letter-spacing: .02em; }
+
       .scale-select {
         padding-inline: 12px 28px;
         letter-spacing: normal;
         text-align: left;
         text-align-last: left;
       }
+
       .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 8%; }
       .rank { width: 35px; height: 35px; font-size: 17px; }
       figcaption { font-size: 12px; letter-spacing: 1px; }
@@ -552,8 +554,9 @@
 
           <ol>
             <li>
-              Silakan isi identitas Anda dan pilih satu alat ukur untuk
-              masing-masing pertanyaan sebelum melakukan voting.
+              Silakan isi identitas Anda dan jawab kedua pertanyaan sebelum
+              melakukan voting. Pilih “Tidak Ada” jika tidak ada alat ukur
+              yang ingin Anda pilih.
             </li>
             <li>
               Voting dilakukan hanya berdasarkan
@@ -679,10 +682,8 @@
 
     /*
       Daftar ini digunakan oleh kedua dropdown dan grid poster.
-
       Nomor dropdown dimulai dari 1 di setiap tema.
-      Nomor poster untuk pilihan1, pilihan2, dan pilihan3 tetap 1–37.
-      Setiap baris berisi [nama file gambar, nama alat ukur].
+      Nomor poster yang dikirim sebagai pilihan1–3 tetap 1–37.
     */
     const themes = [
       {
@@ -820,13 +821,14 @@
           const title = poster[1];
           const label = `${theme.name} ${index + 1} ${title}`;
 
-          // Contoh nilai yang masuk ke Sheets:
-          // Relationship 3 Romantic Loneliness Scale
           group.appendChild(new Option(label, label));
         });
 
         select.appendChild(group);
       }
+
+      // Pilihan terakhir di luar semua tema. Nilainya juga dikirim ke Sheets.
+      select.appendChild(new Option("Tidak Ada", "Tidak Ada"));
     }
 
     scaleSelects.forEach(populateScaleDropdown);
@@ -862,7 +864,7 @@
 
         if (!field.value.trim()) {
           error = field.tagName === "SELECT"
-            ? "Silakan pilih satu alat ukur untuk pertanyaan ini."
+            ? "Silakan pilih salah satu jawaban untuk pertanyaan ini."
             : "Kolom ini wajib diisi.";
         }
 
@@ -983,7 +985,7 @@
       });
     }
 
-    /* ID PENGIRIMAN UNTUK MENCEGAH BARIS GANDA SAAT MENCOBA ULANG */
+    /* ID PENGIRIMAN */
     function getRequestId() {
       if (TESTING_MODE) {
         if (!testRequestId) {
@@ -1027,7 +1029,7 @@
         return;
       }
 
-      // Ambil keempat identitas dan kedua jawaban dropdown sebelum form dikunci.
+      // Ambil identitas dan kedua jawaban sebelum kolom dikunci.
       const data = new URLSearchParams();
 
       for (const field of fields) {
